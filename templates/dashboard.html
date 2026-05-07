@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar glass">
+    <button onclick="toggleSidebar()">☰</button>
+    <h2>Dashboard</h2>
+</div>
+
+<div class="layout">
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/history">History</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+    <!-- Cards -->
+    <div class="cards">
+        <div class="card green glass">Safe<br>{{ safe }}</div>
+        <div class="card yellow glass">Suspicious<br>{{ suspicious }}</div>
+        <div class="card red glass">Phishing<br>{{ phishing }}</div>
+    </div>
+
+    <!-- URL Checker -->
+    <form method="POST" class="checker">
+        <input name="url" placeholder="Enter URL" required>
+        <button>Check</button>
+    </form>
+
+    <!-- Result -->
+    {% if result %}
+    <div class="glass">{{ result }}</div>
+    {% endif %}
+
+    <!-- Table -->
+    <table>
+        <tr>
+            <th>URL</th>
+            <th>Result</th>
+            <th>Date</th>
+        </tr>
+
+        {% for s in scans %}
+        <tr>
+            <td>{{ s["url"] }}</td>
+            <td>{{ s["result"] }}</td>
+            <td>{{ s["date"] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+</div>
+
+<script>
+function toggleSidebar(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

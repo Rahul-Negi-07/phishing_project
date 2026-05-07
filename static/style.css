@@ -1,0 +1,122 @@
+html, body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    color: white;
+    height: 100%;
+}
+
+/* Background */
+body {
+    background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1920');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: -1;
+}
+
+/* Center pages */
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Glass */
+.glass {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(6px);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Inputs */
+input {
+    padding: 10px;
+    margin: 10px 0;
+    width: 100%;
+    border-radius: 5px;
+    border: none;
+}
+
+/* Buttons */
+button {
+    padding: 10px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+/* Topbar */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    position: fixed;
+    left: -240px;
+    top: 0;
+    background: #020617;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.sidebar a {
+    display: block;
+    margin: 15px 0;
+    color: white;
+    text-decoration: none;
+}
+
+/* Main */
+.main {
+    max-width: 900px;
+    margin: 60px auto;
+    text-align: center;
+}
+
+/* Cards */
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.green { border-left: 5px solid green; }
+.yellow { border-left: 5px solid orange; }
+.red { border-left: 5px solid red; }
+
+/* Checker */
+.checker {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Table */
+table {
+    margin: 20px auto;
+    width: 90%;
+}

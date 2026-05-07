@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="main">
+
+<h1>Scan History</h1>
+
+<table>
+    <tr>
+        <th>URL</th>
+        <th>Result</th>
+        <th>Date</th>
+    </tr>
+
+    {% for s in scans %}
+    <tr>
+        <td>{{ s["url"] }}</td>
+        <td>{{ s["result"] }}</td>
+        <td>{{ s["date"] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="/dashboard"><button>Back</button></a>
+
+</div>
+
+</body>
+</html>
